@@ -1,0 +1,104 @@
+第三方组件声明
+==============
+
+项目名称：dsh-conversation-teams
+项目版本：0.25.2
+项目作者：Zylas (ZylasZylasin)
+项目许可证：MIT
+
+本项目以 MIT 许可证发布，版权归 Zylas (ZylasZylasin) 所有。
+下列组件为第三方开源软件，不是本项目作者的代码，也不属于本项目版权。
+
+源码包不包含这些组件，由 npm ci 依据 package-lock.json 从公共 npm 源安装。
+成品包在 plugin/node_modules/ 下原样分发，每个组件均保留其原始 LICENSE 文件。
+本项目不包含任何第三方二进制可执行文件，只包含下列 JavaScript 包。
+
+组件清单（共 13 项，全部为 MIT 许可证）
+----------------------------------------
+
+1. @deepseek-ai/cordis
+   版本：4.1.0
+   许可证：MIT
+   原作者声明：Copyright (c) Shigma
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+2. @deepseek-ai/cosmokit
+   版本：1.9.0
+   许可证：MIT
+   原作者声明：Copyright (c) Shigma
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+3. @deepseek-ai/dsh-brand
+   版本：0.2.2-rc.3
+   许可证：MIT
+   原作者声明：Copyright (c) 见包内 LICENSE
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+4. @deepseek-ai/dsh-error
+   版本：0.2.2-rc.3
+   许可证：MIT
+   原作者声明：Copyright (c) 见包内 LICENSE
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+5. @deepseek-ai/dsh-llm
+   版本：0.2.2-rc.3
+   许可证：MIT
+   原作者声明：Copyright (c) 见包内 LICENSE
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+6. @deepseek-ai/dsh-scope
+   版本：0.2.2-rc.3
+   许可证：MIT
+   原作者声明：Copyright (c) 见包内 LICENSE
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+7. @deepseek-ai/dsh-timeout
+   版本：0.2.2-rc.3
+   许可证：MIT
+   原作者声明：Copyright (c) 见包内 LICENSE
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+8. @deepseek-ai/dsh-tools
+   版本：0.2.2-rc.3
+   许可证：MIT
+   原作者声明：Copyright (c) 见包内 LICENSE
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+9. @deepseek-ai/dsh-typert-protocol
+   版本：0.2.2-rc.3
+   许可证：MIT
+   原作者声明：Copyright (c) 见包内 LICENSE
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+10. @deepseek-ai/dsh-util-crypto
+   版本：0.2.2-rc.3
+   许可证：MIT
+   原作者声明：Copyright (c) 见包内 LICENSE
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+11. @deepseek-ai/dsh-util-values
+   版本：0.2.2-rc.3
+   许可证：MIT
+   原作者声明：Copyright (c) 见包内 LICENSE
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+12. @deepseek-ai/schemastery
+   版本：3.19.0
+   许可证：MIT
+   原作者声明：Copyright (c) Shigma
+   来源：https://github.com/deepseek-ai/deepseek-harness
+
+13. @standard-schema/spec
+   版本：1.1.0
+   许可证：MIT
+   原作者声明：Copyright (c) Colin McDonnell
+   来源：https://github.com/standard-schema/standard-schema
+
+再分发说明
+----------
+
+上述组件均为 MIT 许可证，允许再分发，前提是保留原版权声明与许可证文本。
+完整许可证文本位于成品包 plugin/node_modules/<包名>/LICENSE。
+若替换或升级任一组件，请同时核对其许可证与兼容性。
+
+本项目自身不包含任何第三方商标、图标或二进制程序。

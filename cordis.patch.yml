@@ -1,0 +1,19 @@
+# dsh-conversation-teams bundle patch.
+#
+# 向 profile 的 host composition 插入一行 bundle。
+# name 必须与 package.json 的 name 完全一致。
+#
+# 安装：DSH「插件 → 添加插件 → 本地目录」指向本目录即可（也支持 npm 包 /
+# GH 仓库，见宿主界面的「安装第三方插件」）。
+- insert:
+    - id: conversation-teams
+      name: 'dsh-conversation-teams'
+      config:
+        # 团队/对话/设置状态落在这里，一份状态，不做双份同步。
+        stateDir: .dsh-conversation-teams
+        # 新团队默认拓扑：'hub' = 只经主指挥（硬路由），'free' = 自由互通。
+        newTeamDefaultMode: hub
+        # 「一条结论」软字数提示，不硬截断。
+        softLimit: 800
+        # 连续 N 次自动停下（默认关闭，次数可调）。
+        passLimit: 10

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "version": "0.25.2",
+  "recommendedHost": "0.2.2-rc.3",
+  "supportedHosts": [],
+  "verifiedAgainst": {
+    "dsh-tools": "0.2.2-rc.3",
+    "dsh-llm": "0.2.2-rc.3",
+    "dsh-agent": "0.2.2-rc.3",
+    "dsh-session": "0.2.2-rc.3 (SESSION_FORMAT_VERSION=4)",
+    "dsh-client-ui-slots": "0.2.2-rc.3",
+    "dsh-client-ui-sidebar": "0.2.2-rc.3",
+    "dsh-client-ui-workspace": "0.2.2-rc.3",
+    "dsh-client-ui-settings": "0.2.2-rc.3",
+    "cordis": "4.x"
+  },
+  "requires": {
+    "services": [
+      "tools",
+      "agents",
+      "systemPrompt"
+    ],
+    "optionalServices": [
+      "webServer | httpServer",
+      "connection",
+      "baseDir",
+      "logger",
+      "approval（未装载时审批代理整体不生效，行为与未装插件一致）"
+    ],
+    "clientServices": {
+      "required": [
+        "slots"
+      ],
+      "optional": []
+    },
+    "clientSlots": {
+      "settings.section": "设置面板里的一页「对话团队」（有则用；侧边栏团队区头部的齿轮始终可用，不依赖这一页是否渲染）"
+    },
+    "clientDomAnchors": {
+      "sidebarRoot": "从「新会话」按钮 [aria-label=新建会话|New session] 向上找到的、宽 120~屏宽50%、高≥260 的祖先（SidebarRoot.root）",
+      "sidebarRegion": "会话树 [role=tree] 的祖先中，父元素 display 含 grid 的那一层（regionArea）；找不到时退回 root",
+      "insertPoint": "panelList.lastChild —— 团队块接在「插件 / 自动化任务 / 更多」之后；panelList 是 flex:none、按内容撑高，不挤占 regionArea 的高度",
+      "sessionRow": "[role=tree] 内的 [role=treeitem]，sessionId 从 React fiber 的 memoizedProps.sessionId / node.id 读取",
+      "avatarAnchor": "无（不依赖任何哈希类名，按角色与几何定位）",
+      "sidebarPanel": "regionArea 的前一个兄弟（panelList）",
+      "workspaceGroup": "会话行向上最近的 [role=treeitem] / [role=group]（可折叠工作区），或 tree 前面的短标题（平铺工作区）；都拿不到时归入「其他对话」",
+      "dialogSkin": "页面上已有的 [role=dialog] / [role=alertdialog] 用来借圆角、阴影、底色；没有则按 body 的背景色与文字色推算",
+      "sessionTitle": "按优先级：行组件 React props 的 title/name → 行上的 title 属性 → 可见文本（去掉尾部时间戳） → state.conversations[id].title（由宿主 session/title 事件写入）"
+    },
+    "messageSourceFormat": ">=3 (producer-owned kind)",
+    "notes": "团队块通过 DOM 注入挂在 SidebarRoot 的 panelList 末尾（插件/自动化任务/更多之后、工作区之前），宽度跟随侧边栏、不遮挡对话区、不抢 regionArea 高度；锚点缺失时团队区自行摘除，不报错。宿主未暴露 dialog 插槽，对话框为自绘，观感按宿主规范对齐。cordis 的 ctx 是 Proxy，读取未声明 inject 的服务属性会抛错并把整条 entry 判为 failed，所有可选能力一律走 lib/core/ctx.js 的 safeRead。"
+  }
+}
