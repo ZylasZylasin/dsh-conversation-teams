@@ -2,6 +2,11 @@
 
 # dsh-conversation-teams
 
+<p align="center"><img src="docs/images/conversation-teams-sidebar.webp" width="860" alt="侧边栏团队分组与主指挥标记"><br><sub>侧边栏团队分组与主指挥标记</sub></p>
+
+<p align="center"><img src="docs/images/conversation-teams-settings.webp" width="860" alt="对话团队设置：投递方式与通信选项"><br><sub>对话团队设置：投递方式与通信选项</sub></p>
+
+
 DeepSeek Harness（DSH）插件：把散落的对话按「团队」收进侧边栏，并让同一应用内不同对话之间真的能互发消息；团队主指挥可以代用户裁决成员越出工作区的操作。
 
 当前版本：`0.25.2`。对话本体始终是 DSH 原生会话；插件不新建自己的对话，不复制历史，不改宿主源码。
